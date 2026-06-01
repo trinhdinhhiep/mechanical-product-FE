@@ -15,17 +15,17 @@ export default function Footer() {
             <div className='px-4 lg:px-8'>
               <img src={LOGO} alt='83MEC' className='h-12 mb-6' />
               <p className='text-[#0a0a0a] text-base leading-relaxed mb-6'>
-                Công ty chúng tôi hoạt động trong lĩnh vực gia công, sản xuất các sản phẩm bằng kim loại; lắp ráp và chế
-                tạo các sản phẩm công nghiệp; xuất nhập khẩu
+                Công ty CP PCCC KILA là đơn vị tiên phong trong lĩnh vực thi công và cung cấp giải pháp phòng cháy chữa
+                cháy thế hệ mới tại Việt Nam, nổi bật với công nghệ ống PCCC không hàn nhiệt hiện đại
               </p>
               <ul className='space-y-3 text-[#0a0a0a] text-sm'>
                 <li>
-                  <strong>Văn phòng đại diện:</strong> 16 Nguyễn Khắc Nhu - Ba Đình - Hà Nội
+                  <strong>Trụ sở:</strong> 261 Khuất Duy Tiến - Thanh Xuân - Hà Nội
                 </li>
                 <li>
                   <strong>Hotline:</strong>{' '}
                   <a href='#' className='hover:underline'>
-                    (+84) 2163.825.772
+                    (+84) 82.5555.662
                   </a>
                 </li>
                 <li>
@@ -45,7 +45,7 @@ export default function Footer() {
               <ul className='space-y-3 text-[#0a0a0a]'>
                 <li>
                   <Link to='/introduction' className='hover:underline'>
-                    Về chúng tôi - 83MEC
+                    Về chúng tôi - KILA
                   </Link>
                 </li>
                 <li>
@@ -69,7 +69,7 @@ export default function Footer() {
               <iframe
                 height='300'
                 width='100%'
-                src='https://www.facebook.com/plugins/page.php?href=https://www.facebook.com/profile.php?id=100091385380622&tabs=timeline&width=340&height=300&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&appId'
+                src='https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fpccckila&tabs=timeline&height=300&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true'
                 style={{ border: 'none', overflow: 'hidden' }}
                 scrolling='no'
                 frameBorder='0'
@@ -85,7 +85,7 @@ export default function Footer() {
               <iframe
                 height='300'
                 width='100%'
-                src='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5393.517489125593!2d104.8446964850254!3d21.771688249931923!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3133501fcbc10123:0xf55e8e0fab4d4f68!2zTmjDoCBNw6F5IFoxODM!5e0!3m2!1svi!2ssg!4v1653105330650!5m2!1svi!2ssg'
+                src='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3579.2771534627236!2d105.79478119999999!3d21.001605400000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ad31b6b0b8ad%3A0xaf31a2d1bd6821ce!2zQ8OUTkcgVFkgQ-G7lCBQSOG6pk4gUENDQyBLSUxB!5e1!3m2!1svi!2s!4v1779811905424!5m2!1svi!2s'
                 style={{ border: '0' }}
                 allowFullScreen
                 loading='lazy'
@@ -97,7 +97,7 @@ export default function Footer() {
 
       {/* Copyright */}
       <div className='bg-black py-4 text-center text-white/60 text-sm'>
-        Copyright 2026 © <strong className='text-white'>83 MEC</strong>
+        Copyright 2026 © <strong className='text-white'>KILA</strong>
       </div>
 
       {/* Nút Back to Top */}

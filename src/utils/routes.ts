@@ -12,6 +12,11 @@ export const ROUTES = {
     category: (categorySlug: string) => `/product/${categorySlug}`,
     detail: (categorySlug: string, productSlug: string) => `/product/${categorySlug}/${productSlug}`,
   },
+  products: {
+    index: '/products',
+    category: (categorySlug: string) => `/products/${categorySlug}`,
+    detail: (categorySlug: string, productSlug: string) => `/products/${categorySlug}/${productSlug}`,
+  },
   search: '/search',
   login: '/login',
   addCategories: '/add-categories',

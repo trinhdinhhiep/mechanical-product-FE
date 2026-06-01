@@ -13,7 +13,7 @@ const router = createBrowserRouter([
       {
         index: true,
         async lazy() {
-          const HomePage = await import('../pages/Home')
+          const HomePage = await import('../pages/HomePage')
           return { Component: HomePage.default }
         },
       },
@@ -52,11 +52,46 @@ const router = createBrowserRouter([
           return { Component: TechLib.default }
         },
       },
+      // {
+      //   path: ROUTES.product.index,
+      //   async lazy() {
+      //     const Product = await import('../pages/Product')
+      //     return { Component: Product.default }
+      //   },
+      // },
+      // {
+      //   path: ROUTES.product.category(':categorySlug').slice(1),
+      //   async lazy() {
+      //     const ProductPage = await import('../pages/ProductPage')
+      //     return { Component: ProductPage.default }
+      //   },
+      // },
+      // {
+      //   path: ROUTES.product.detail(':categorySlug', ':productSlug').slice(1),
+      //   async lazy() {
+      //     const ProductPage = await import('../pages/ProductPage')
+      //     return { Component: ProductPage.default }
+      //   },
+      // },
       {
-        path: ROUTES.product.index,
+        path: ROUTES.products.index,
         async lazy() {
-          const Product = await import('../pages/Product')
-          return { Component: Product.default }
+          const Products = await import('../pages/Products')
+          return { Component: Products.default }
+        },
+      },
+      {
+        path: ROUTES.products.category(':categorySlug').slice(1),
+        async lazy() {
+          const Products = await import('../pages/Products')
+          return { Component: Products.default }
+        },
+      },
+      {
+        path: ROUTES.products.detail(':categorySlug', ':productSlug').slice(1),
+        async lazy() {
+          const ProductDetail = await import('../pages/ProductDetail')
+          return { Component: ProductDetail.default }
         },
       },
       {
@@ -94,20 +129,7 @@ const router = createBrowserRouter([
           return { Component: DeleteArticle.default }
         },
       },
-      {
-        path: ROUTES.product.category(':categorySlug').slice(1),
-        async lazy() {
-          const ProductPage = await import('../pages/ProductPage')
-          return { Component: ProductPage.default }
-        },
-      },
-      {
-        path: ROUTES.product.detail(':categorySlug', ':productSlug').slice(1),
-        async lazy() {
-          const ProductPage = await import('../pages/ProductPage')
-          return { Component: ProductPage.default }
-        },
-      },
+
       {
         path: ROUTES.workingProcess.slice(1),
         async lazy() {

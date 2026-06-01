@@ -13,7 +13,7 @@ export const ImageBlockEditor = ({ block, onChange }: Props) => {
       onChange({ ...block, data: { ...block.data, src: '', _file: undefined } })
       return
     }
-    // Chỉ lưu file local, KHÔNG upload
+    // only save file local, not upload
     onChange({ ...block, data: { ...block.data, _file: file, src: '' } })
   }
 

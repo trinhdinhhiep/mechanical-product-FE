@@ -28,7 +28,7 @@ interface Props {
   block: Block
   index: number
   total: number
-  allBlocks: Block[] // thêm
+  allBlocks: Block[]
   onChange: (b: Block) => void
   onRemove: () => void
   onMoveUp: () => void

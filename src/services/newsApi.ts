@@ -1,4 +1,3 @@
-// services/newsApi.ts
 import { createApi } from '@reduxjs/toolkit/query/react'
 import type { Article, CreateArticlePayload } from '@/types/article'
 import { baseQuery } from './base'
@@ -20,11 +19,29 @@ export interface NewsDetailResponse {
   data: Article
 }
 
+export interface FeaturedArticle {
+  id: number
+  slug: string
+  title: string
+  excerpt: string
+  thumbnail: string
+  author: string
+}
+
+export interface FeaturedArticlesResponse {
+  data: FeaturedArticle[]
+}
+
 export interface NewsListParams {
   page?: number
   limit?: number
   category?: string
   tag?: string
+}
+
+// 🔥 UPDATED: Extend CreateArticlePayload với is_featured
+export interface CreateArticleWithFeaturedPayload extends CreateArticlePayload {
+  is_featured?: boolean
 }
 
 // BE trả về shape này
@@ -37,7 +54,7 @@ interface BeNewsListResponse {
 export const newsApi = createApi({
   reducerPath: 'newsApi',
   baseQuery: baseQuery,
-  tagTypes: ['Articles'], // 👈 định nghĩa tag để tự refetch sau khi mutate
+  tagTypes: ['Articles', 'FeaturedArticles'], // 👈 thêm tag cho featured articles
   endpoints: (builder) => ({
     getNewsList: builder.query<NewsListResponse, NewsListParams>({
       query: ({ page = 1, limit = 5, category } = {}) => ({
@@ -56,8 +73,17 @@ export const newsApi = createApi({
       query: (slug) => `/articles/${slug}`,
     }),
 
-    createArticle: builder.mutation<void, CreateArticlePayload>({
+    // 🔥 NEW: GET /articles/featured — Tin tức featured (admin chọn)
+    getFeaturedArticles: builder.query<FeaturedArticle[], void>({
+      query: () => '/articles/featured',
+      transformResponse: (res: FeaturedArticlesResponse) => res.data,
+      providesTags: ['FeaturedArticles'],
+    }),
+
+    // 🔥 UPDATED: POST /articles — Thêm is_featured field
+    createArticle: builder.mutation<void, CreateArticleWithFeaturedPayload>({
       query: (body) => ({ url: '/articles', method: 'POST', body }),
+      invalidatesTags: ['Articles', 'FeaturedArticles'],
     }),
 
     // DELETE /articles/:id
@@ -66,10 +92,15 @@ export const newsApi = createApi({
         url: `/articles/${id}`,
         method: 'DELETE',
       }),
-      invalidatesTags: ['Articles'], // 👈 tự refetch getNewsList sau khi xóa
+      invalidatesTags: ['Articles', 'FeaturedArticles'], // 👈 invalidate cả featured articles
     }),
   }),
 })
 
-export const { useGetNewsListQuery, useGetNewsBySlugQuery, useCreateArticleMutation, useDeleteArticleMutation } =
-  newsApi
+export const {
+  useGetNewsListQuery,
+  useGetNewsBySlugQuery,
+  useGetFeaturedArticlesQuery,
+  useCreateArticleMutation,
+  useDeleteArticleMutation,
+} = newsApi

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Button, Input } from 'antd'
 import { PlusOutlined, DeleteOutlined } from '@ant-design/icons'
 
-// ── Config màu ────────────────────────────────────────────────────
+// ── Config color ────────────────────────────────────────────────────
 const COLOR_OPTIONS = [
   {
     label: 'Đỏ',
@@ -70,7 +70,7 @@ const COLOR_OPTIONS = [
   },
 ]
 
-// ── Emoji có sẵn ─────────────────────────────────────────────────
+// ── Emoji ─────────────────────────────────────────────────
 const EMOJI_LIST = [
   '🔥',
   '💧',

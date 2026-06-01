@@ -42,7 +42,7 @@ export default function BlockRenderer({ blocks }: Props) {
           case 'divider':
             return <DividerBlockComponent key={index} />
           default:
-            // TypeScript exhaustive check — sẽ báo lỗi nếu thêm type mới mà chưa handle
+            // TypeScript exhaustive check
             // eslint-disable-next-line no-console
             console.warn('Unknown block type:', (block as Block).type)
             return null

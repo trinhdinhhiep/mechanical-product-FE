@@ -89,7 +89,7 @@ export const BlockEditor = ({ value, onChange }: Props) => {
           index={index}
           block={block}
           total={value.length}
-          allBlocks={value} // thêm
+          allBlocks={value}
           onChange={(b: Block) => updateBlock(index, b)}
           onRemove={() => removeBlock(index)}
           onMoveUp={() => moveBlock(index, index - 1)}

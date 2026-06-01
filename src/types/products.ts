@@ -1,6 +1,13 @@
-import { Product } from '@/components/ProductCard'
+import { ProductItem } from '@/services/productsApi'
 
 // types/product.ts
+
+interface Product {
+  id: number | string // ← accept cả 2
+  title: string
+  image: string
+  link: string
+}
 
 interface BasePageData {
   bannerImage: string
@@ -21,4 +28,30 @@ export interface ProductData extends BasePageData {
     points: string[]
   }
   specs: string[]
+}
+
+export interface Category {
+  id: string
+  name: string
+  label?: string
+  children?: string[]
+  products?: {
+    id: string
+    slug: string
+    title: string
+    image?: string | null
+  }[]
+}
+
+export interface GetAllProductsParams {
+  page: number
+  limit?: number
+  sort?: 'default' | 'name_asc' | 'name_desc'
+}
+
+export interface GetAllProductsResponse {
+  data: ProductItem[]
+  total: number
+  page: number
+  totalPages: number
 }
