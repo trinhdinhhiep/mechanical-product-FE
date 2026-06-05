@@ -14,13 +14,13 @@ const HotProductsSection = memo(function HotProductsSection(): React.JSX.Element
     <div>
       <div>
         <div className='bg-[#1565c0] text-white text-sm font-bold px-3 py-2 flex items-center'>
-          <span>Sản phẩm bán chạy</span>
+          <span>SẢN PHẨM BÁN CHẠY</span>
         </div>
         <div className='border border-gray-200 bg-white divide-y divide-gray-100'>
           {isLoadingHotProducts ? (
-            <div className='px-3 py-3 text-xs text-gray-500'>Đang tải...</div>
+            <div className='px-3 py-3 text-sm text-gray-500'>Đang tải...</div>
           ) : hotProducts.length === 0 ? (
-            <div className='px-3 py-3 text-xs text-gray-500'>Chưa có sản phẩm nào</div>
+            <div className='px-3 py-3 text-sm text-gray-500'>Chưa có sản phẩm nào</div>
           ) : (
             hotProducts.map((p) => (
               <div
@@ -36,11 +36,11 @@ const HotProductsSection = memo(function HotProductsSection(): React.JSX.Element
                   className='w-12 h-12 object-cover border border-gray-200 rounded flex-shrink-0 transition-transform duration-200 group-hover:scale-110'
                 />
                 <div>
-                  <p className='text-xs text-gray-700 group-hover:text-[#1565c0] group-hover:font-semibold leading-snug line-clamp-2'>
+                  <p className='text-sm text-gray-700 group-hover:text-[#1565c0] group-hover:font-semibold leading-snug line-clamp-2'>
                     {p.title}
                   </p>
                   <button
-                    className='text-red-500 text-xs font-semibold hover:text-red-700 transition-colors'
+                    className='text-red-500 text-sm font-semibold hover:text-red-700 transition-colors'
                     aria-label={`Liên hệ về ${p.title}`}
                     onClick={(e) => {
                       e.stopPropagation()

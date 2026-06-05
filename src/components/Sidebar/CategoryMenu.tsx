@@ -39,9 +39,9 @@ const CategoryMenu = memo(function CategoryMenu({
         </li> */}
 
         {isLoading ? (
-          <li className='px-3 py-3 text-xs text-gray-500'>Đang tải danh mục...</li>
+          <li className='px-3 py-3 text-sm text-gray-500'>Đang tải danh mục...</li>
         ) : categories.length === 0 ? (
-          <li className='px-3 py-3 text-xs text-gray-500'>Chưa có danh mục nào</li>
+          <li className='px-3 py-3 text-sm text-gray-500'>Chưa có danh mục nào</li>
         ) : (
           categories.map((cat) => (
             <li key={cat.id} className='group'>
@@ -58,7 +58,7 @@ const CategoryMenu = memo(function CategoryMenu({
               </button> */}
               <Link
                 to={`/products/${cat.slug}`}
-                className={`w-full flex items-center justify-between px-3 py-[7px] text-xs border-b border-gray-100 transition-colors text-left bg-white text-gray-700 group-hover:text-[#c62828] group-hover:font-semibold
+                className={`w-full flex items-center justify-between px-3 py-[7px] text-sm border-b border-gray-100 transition-colors text-left bg-white text-gray-700 group-hover:text-[#c62828] group-hover:font-semibold
                   ${
                     categorySlug === cat.slug
                       ? 'text-[#c62828] font-semibold bg-red-50'

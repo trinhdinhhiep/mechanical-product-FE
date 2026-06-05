@@ -11,17 +11,17 @@ const SUPPORT: readonly SupportItem[] = [
 const SupportSection = memo(function SupportSection(): React.JSX.Element {
   const getSupportButtonClass = (type: SupportItem['type']): string => {
     const base =
-      'flex items-center gap-1 px-3 py-1 rounded text-white text-xs font-medium transition-opacity hover:opacity-90'
+      'flex items-center gap-1 px-3 py-1 rounded text-white text-sm font-medium transition-opacity hover:opacity-90'
     return type === 'zalo' ? `${base} bg-blue-500` : `${base} bg-sky-500`
   }
   return (
     <div>
-      <div className='bg-[#1565c0] text-white text-sm font-bold px-3 py-2'>Hỗ trợ trực tuyến</div>
+      <div className='bg-[#1565c0] text-white text-sm font-bold px-3 py-2'>HỖ TRỢ TRỰC TUYẾN</div>
       <div className='border border-gray-200 bg-white divide-y divide-gray-100'>
         {SUPPORT.map((s) => (
           <div key={s.id} className='px-3 py-3'>
-            <p className='text-xs text-gray-500 mb-1'>Hỗ trợ bán hàng</p>
-            <p className='text-xs font-semibold text-gray-800 mb-1'>
+            <p className='text-sm text-gray-500 mb-1'>Hỗ trợ bán hàng</p>
+            <p className='text-sm font-semibold text-gray-800 mb-1'>
               {s.name}: <span className='text-red-500'>{s.phone}</span>
             </p>
             <button className={getSupportButtonClass(s.type)} aria-label={`Chat với ${s.name} để nhận tư vấn`}>

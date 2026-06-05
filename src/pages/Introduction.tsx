@@ -1,283 +1,187 @@
-import { Row, Col, Button, Card } from 'antd'
+import { Button } from 'antd'
 import { Link } from 'react-router-dom'
-
-const stats = [
-  {
-    value: '+40',
-    label: 'Năm kinh nghiệm',
-    icon: 'https://hevtech.vn/uploads/images/common/kinh-nghiem.png',
-  },
-  {
-    value: '+840',
-    label: 'Nhân lực',
-    icon: 'https://hevtech.vn/uploads/images/common/nhan-luc.png',
-  },
-  {
-    value: '+1.000',
-    label: 'Máy móc thiết bị',
-    icon: 'https://hevtech.vn/uploads/images/common/thiet-bi.png',
-  },
-  {
-    value: '+170',
-    label: 'Hecta nhà xưởng',
-    icon: 'https://hevtech.vn/uploads/images/common/nha-xuong.png',
-  },
-]
-const values = [
-  {
-    title: 'Chất lượng',
-    desc: 'Gắn với những thành tựu thực sự, đi từ bài toán công nghệ, thành phẩm đạt tiêu chuẩn quốc tế.',
-    img: 'https://hevtech.vn/uploads/images/common/chat-luong.jpg',
-  },
-  {
-    title: 'Chuyên nghiệp',
-    desc: 'Đáp ứng yêu cầu của thời đại trong chuỗi giá trị hội nhập, toàn cầu hóa.',
-    img: 'https://hevtech.vn/uploads/images/common/chuyen-nghiep.jpg',
-  },
-  {
-    title: 'Sáng tạo',
-    desc: 'Là động lực cho sự phát triển bền vững, khuyến khích đổi mới và cải tiến liên tục.',
-    img: 'https://hevtech.vn/uploads/images/common/sang-tao.jpeg',
-  },
-  {
-    title: 'Trách nhiệm',
-    desc: 'Tận tâm – tận lực – hết mình vì mục tiêu phát triển bền vững và tạo giá trị xã hội.',
-    img: 'https://hevtech.vn/uploads/images/common/trach-nhiem.jpg',
-  },
-  {
-    title: 'Hội nhập',
-    desc: 'Hướng tới hợp tác quốc tế, trở thành thương hiệu mạnh được công nhận toàn cầu.',
-    img: 'https://hevtech.vn/uploads/images/common/hoi-nhap.jpeg',
-  },
-]
+import ANHBIA1 from '@/assets/Home/bia1.png'
 
 const Introduction = () => {
   const bannerRender = () => {
     return (
       <section className='relative w-full min-h-[500px] flex items-center py-8 text-gray-100 bg-gray-600 overflow-hidden'>
-        {/* Background */}
         <div
           className='absolute inset-0 bg-cover bg-no-repeat bg-[position:52%_69%]'
-          style={{
-            backgroundImage: 'url("https://hevtech.vn/uploads/images/common/bg-introduction.jpg")',
-          }}
+          style={{ backgroundImage: `url("${ANHBIA1}")` }}
         >
-          {/* Overlay */}
           <div className='absolute inset-0 bg-black/25' />
         </div>
-
-        {/* Content */}
-        <div className='relative z-10 w-full max-w-7xl mx-auto px-4'>
-          <Row>
-            <Col span={24}>{/* Nội dung của mày đặt ở đây */}</Col>
-          </Row>
-        </div>
       </section>
     )
   }
-  const statsSectionRender = () => {
-    return (
-      <section className='relative py-8'>
-        {/* Background nếu cần */}
-        <div className='absolute inset-0 bg-cover bg-center' />
 
-        <div className='relative z-10 max-w-7xl mx-auto px-4'>
-          <Row gutter={[16, 16]}>
-            {stats.map((item, index) => (
-              <Col key={index} xs={24} sm={12} lg={6}>
-                <div className='relative bg-white text-center p-6 shadow-sm hover:shadow-md transition'>
-                  {/* Border */}
-                  <div className='absolute inset-0 border-2 border-gray-200 pointer-events-none' />
-
-                  {/* Icon */}
-                  <div className='mb-4 flex justify-center'>
-                    <img src={item.icon} alt={item.label} className='w-[60px] h-auto object-contain' />
-                  </div>
-
-                  {/* Number */}
-                  <h2 className='text-red-700 text-3xl font-normal mb-2'>{item.value}</h2>
-
-                  {/* Label */}
-                  <p className='text-red-700 text-lg'>{item.label}</p>
-                </div>
-              </Col>
-            ))}
-          </Row>
-        </div>
-      </section>
-    )
-  }
   const introSectionRender = () => {
     return (
-      <section className='relative py-8'>
-        {/* Background */}
-        <div className='absolute inset-0 bg-cover bg-center' />
+      <section className='relative py-8 bg-gray-100'>
+        <div className='relative z-10 max-w-7xl mx-auto px-2 sm:px-4 flex flex-col gap-10'>
+          {/* VIDEO */}
+          <div className='w-full aspect-video relative overflow-hidden rounded shadow'>
+            <iframe
+              className='absolute inset-0 w-full h-full'
+              src='https://www.youtube.com/embed/O2dD_UeFFqQ'
+              title='KILA PCCC video'
+              allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
+              allowFullScreen
+            />
+          </div>
 
-        <div className='relative z-10 w-full max-w-full mx-auto px-8'>
-          <Row gutter={[24, 24]} align='middle'>
-            {/* LEFT - VIDEO */}
-            <Col xs={24} lg={16}>
-              <div className='w-full aspect-video relative overflow-hidden rounded'>
-                <iframe
-                  className='absolute inset-0 w-full h-full'
-                  src='https://www.youtube.com/embed/O2dD_UeFFqQ'
-                  title='83MEC video'
-                  allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
-                  allowFullScreen
-                />
+          {/* INTRO KILA — card nổi bật với border trái đỏ */}
+          <div className='bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden'>
+            <div className='border-b-2 border-red-600 px-5 py-3 bg-red-50'>
+              <h2 className='font-bold text-base text-gray-900'>Giới thiệu PCCC KILA</h2>
+            </div>
+            <div className='p-5 flex flex-col gap-4'>
+              <p className='text-gray-700 text-sm leading-relaxed'>
+                <span className='font-semibold text-gray-900'>Công ty CP PCCC KILA</span> là đơn vị tiên phong trong
+                lĩnh vực thi công và cung cấp giải pháp phòng cháy chữa cháy thế hệ mới tại Việt Nam, nổi bật với công
+                nghệ <span className='font-semibold text-red-700'>ống PCCC không hàn nhiệt hiện đại</span>. Đây được xem
+                là bước tiến vượt bậc, thay thế dần phương pháp hàn truyền thống nhờ khả năng thi công nhanh, độ bền cao
+                và tính thẩm mỹ vượt trội.
+              </p>
+              <p className='text-gray-700 text-sm leading-relaxed'>
+                KILA chính thức trở thành nhà phân phối các sản phẩm PCCC của{' '}
+                <span className='font-semibold text-gray-900'>
+                  83MEC – thương hiệu thuộc Nhà máy Z183 (Bộ Quốc phòng)
+                </span>
+                , đánh dấu bước tiến quan trọng trong chiến lược mở rộng hệ sinh thái giải pháp PCCC toàn diện tại Việt
+                Nam.
+              </p>
+            </div>
+          </div>
+
+          {/* ẢNH HỢP TÁC */}
+          <div className='w-full overflow-hidden rounded-lg shadow-sm border border-gray-200'>
+            <img src={ANHBIA1} alt='KILA hợp tác với 83MEC' className='w-full object-cover max-h-[420px]' />
+            <p className='text-center text-xs text-gray-500 py-2 bg-white italic'>KILA hợp tác với 83MEC</p>
+          </div>
+
+          {/* GIỚI THIỆU 83MEC */}
+          <div className='bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden'>
+            <div className='border-b-2 border-blue-600 px-5 py-3 bg-blue-50'>
+              <h2 className='font-bold text-base text-gray-900'>Về 83MEC – Nhà máy Z183 (Bộ Quốc phòng)</h2>
+            </div>
+            <div className='p-5'>
+              <p className='text-gray-700 text-sm leading-relaxed mb-5'>
+                <span className='font-semibold text-gray-900'>83MEC</span> là thương hiệu trực thuộc Nhà máy Z183 – Bộ
+                Quốc phòng, đơn vị có hơn <span className='font-semibold'>45 năm kinh nghiệm</span> trong lĩnh vực cơ
+                khí chính xác, thiết bị công nghiệp và sản xuất thiết bị phòng cháy chữa cháy.
+              </p>
+
+              {/* Stat cards */}
+              <div className='grid grid-cols-2 sm:grid-cols-3 gap-3 mb-5'>
+                {[
+                  { value: '45+', label: 'Năm kinh nghiệm' },
+                  { value: '178ha', label: 'Quy mô nhà máy' },
+                  { value: '800+', label: 'Kỹ sư & chuyên gia' },
+                ].map((stat) => (
+                  <div key={stat.label} className='bg-blue-50 border border-blue-100 rounded-lg p-4 text-center'>
+                    <p className='text-2xl font-bold text-blue-700'>{stat.value}</p>
+                    <p className='text-xs text-blue-500 mt-1'>{stat.label}</p>
+                  </div>
+                ))}
               </div>
-            </Col>
 
-            {/* RIGHT - CONTENT */}
-            <Col xs={24} lg={8}>
-              <div className='lg:pl-6'>
-                {/* Title */}
-                <h1 className='text-center text-red-700 text-2xl font-semibold'>83MEC</h1>
-                <h1 className='text-center text-red-700 text-2xl font-semibold mb-4'>Từ Giá Trị Đến Sức Mạnh</h1>
-
-                {/* Description */}
-                <p className='text-gray-900 text-base mb-4'>
-                  <strong>83MEC – Đơn vị hàng đầu trong gia công cơ khí chính xác tại Việt Nam</strong>, với hơn 40 năm
-                  kinh nghiệm và uy tín vững chắc trên thị trường. Chúng tôi cung cấp đa dạng sản phẩm cho thị trường
-                  trong và ngoài nước, tập trung vào các lĩnh vực:
-                </p>
-
-                {/* List */}
-                <div className='space-y-2 mb-4'>
-                  <p>
-                    🔧 <strong>Tư vấn công nghệ & chế tạo khuôn mẫu, chi tiết máy, chế tạo máy</strong>
-                  </p>
-                  <p>
-                    🔧 <strong>Sản xuất đồ gá (Jig) theo yêu cầu kỹ thuật cao</strong>
-                  </p>
-                  <p>
-                    🔧 <strong>Gia công cơ khí chính xác với độ chính xác và độ bền vượt trội</strong>
-                  </p>
+              {/* Tiêu chuẩn ISO */}
+              <div className='mb-6'>
+                <p className='text-xs font-semibold text-gray-500 uppercase tracking-wide mb-4'>Tiêu chuẩn sản xuất:</p>
+                <div className='flex gap-2 flex-wrap'>
+                  {['ISO 9001:2015', 'ISO 14001:2015'].map((iso) => (
+                    <span
+                      key={iso}
+                      className='inline-flex items-center gap-1 bg-green-50 border border-green-200 text-green-700 text-xs font-semibold px-3 py-1.5 rounded-full'
+                    >
+                      <span className='text-green-500'>✓</span> {iso}
+                    </span>
+                  ))}
                 </div>
+              </div>
 
-                {/* Footer text */}
-                <p className='text-gray-900 mb-6'>
-                  Với hệ thống công nghệ hiện đại và đội ngũ kỹ sư giàu kinh nghiệm,{' '}
-                  <strong>83MEC cam kết mang đến giải pháp cơ khí tối ưu, hiệu quả và chất lượng cao</strong> cho khách
-                  hàng.
+              {/* Cam kết chất lượng */}
+              <div>
+                <p className='text-xs font-semibold text-gray-500 uppercase tracking-wide mb-4'>
+                  Sản phẩm của 83MEC đáp ứng yêu cầu khắt khe về:
                 </p>
-
-                {/* CTA */}
-                <Link to='/contact'>
-                  <Button
-                    type='primary'
-                    size='large'
-                    block
-                    className='!bg-red-700 hover:!bg-red-800 !border-none uppercase font-semibold'
-                  >
-                    Liên hệ ngay
-                  </Button>
-                </Link>
-              </div>
-            </Col>
-          </Row>
-        </div>
-      </section>
-    )
-  }
-  const coreValuesSectionRender = () => {
-    return (
-      <section className='py-10'>
-        <div className='max-w-full mx-auto px-8'>
-          <Row gutter={[16, 24]} justify='center'>
-            {values.map((item, index) => (
-              <Col key={index} xs={24} sm={12} md={8} lg={4} className='flex'>
-                <Card
-                  hoverable
-                  cover={
-                    <div className='relative pt-[60%] overflow-hidden'>
-                      <img
-                        src={item.img}
-                        alt={item.title}
-                        className='absolute inset-0 w-full h-full object-cover transition duration-300 hover:scale-105'
-                      />
+                <div className='grid grid-cols-2 sm:grid-cols-4 gap-2'>
+                  {[
+                    { icon: '🏅', label: 'Chất lượng' },
+                    { icon: '🔩', label: 'Độ bền' },
+                    { icon: '🛡️', label: 'An toàn kỹ thuật' },
+                    { icon: '📋', label: 'Chuẩn kiểm định PCCC' },
+                  ].map((item) => (
+                    <div
+                      key={item.label}
+                      className='flex flex-col items-center gap-1.5 bg-blue-50 border border-blue-100 rounded-lg px-3 py-3'
+                    >
+                      <span className='text-xl'>{item.icon}</span>
+                      <span className='text-xs text-blue-800 font-semibold text-center leading-tight'>
+                        {item.label}
+                      </span>
                     </div>
-                  }
-                  className='w-full text-center shadow-sm'
-                  styles={{ body: { padding: '16px' } }}
-                >
-                  <h3 className='text-lg font-semibold text-red-700 mb-2'>{item.title}</h3>
-                  <p className='text-sm text-gray-700 text-justify'>{item.desc}</p>
-                </Card>
-              </Col>
-            ))}
-          </Row>
-        </div>
-      </section>
-    )
-  }
-  const factorySectionRender = () => {
-    return (
-      <section className='relative w-full py-10 text-white'>
-        {/* Background */}
-        <div className='absolute inset-0'>
-          <img
-            src='https://hevtech.vn/uploads/images/common/xuat-khau-1.jpg'
-            alt='bg'
-            className='w-full h-full object-cover'
-          />
-          <div className='absolute inset-0 bg-black/50' />
-          <div className='absolute top-0 left-0 right-0 border-t border-gray-200' />
-        </div>
-
-        {/* Content */}
-        <div className='relative z-10 max-w-6xl mx-auto px-4'>
-          <div className='flex flex-wrap items-center justify-center'>
-            {/* LEFT */}
-            <div className='w-full lg:w-1/2 p-4'>
-              <Card className='shadow-lg'>
-                <ul className='list-disc pl-5 space-y-4 text-black'>
-                  <li>
-                    <h4 className='font-normal'>
-                      <strong>
-                        Với hơn 40 năm kinh nghiệm trong ngành cơ khí, đặc biệt là cơ khí chính xác, 83MEC tự hào là một
-                        trong những doanh nghiệp hàng đầu Việt Nam.
-                      </strong>
-                    </h4>
-                  </li>
-
-                  <li>
-                    <h4 className='font-normal'>
-                      83MEC sở hữu nhà máy 178ha, dây chuyền hiện đại, thiết bị đo lường đầy đủ, đáp ứng sản xuất chính
-                      xác cao.
-                    </h4>
-                  </li>
-
-                  <li>
-                    <h4 className='font-normal'>
-                      Quy trình đạt chuẩn ISO 9001:2015, vận hành theo 5S, đội ngũ kỹ sư chuyên môn cao đảm bảo chất
-                      lượng và tiến độ.
-                    </h4>
-                  </li>
-                </ul>
-              </Card>
-            </div>
-
-            {/* RIGHT */}
-            <div className='w-full lg:w-1/2 p-4 text-center'>
-              <div className='space-y-4'>
-                <Link to='/product'>
-                  <Button type='primary' danger block size='large'>
-                    Sản phẩm
-                  </Button>
-                </Link>
-
-                <Button
-                  type='primary'
-                  danger
-                  block
-                  size='large'
-                  href='https://hevtech.vn/uploads/files/Ho-so-nang-luc.pdf'
-                >
-                  Hồ sơ năng lực
-                </Button>
+                  ))}
+                </div>
               </div>
             </div>
+          </div>
+
+          {/* ẢNH MINH HỌA 83MEC */}
+          <div className='w-full overflow-hidden rounded-lg shadow-sm border border-gray-200'>
+            <img src={ANHBIA1} alt='83MEC – Nhà máy Z183' className='w-full object-cover max-h-[420px]' />
+          </div>
+
+          {/* KILA TIÊN PHONG — card với checklist grid */}
+          <div className='bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden'>
+            <div className='border-b-2 border-red-600 px-5 py-3 bg-red-50'>
+              <h2 className='font-bold text-base text-gray-900'>KILA – Tiên Phong Giải Pháp PCCC Thế Hệ Mới</h2>
+            </div>
+            <div className='p-5'>
+              <p className='text-gray-700 text-sm leading-relaxed mb-5'>
+                Việc trở thành nhà phân phối chính thức của 83MEC tiếp tục khẳng định năng lực và uy tín của KILA. KILA
+                không ngừng mở rộng hệ sinh thái sản phẩm và công nghệ nhằm mang đến cho khách hàng:
+              </p>
+              <div className='grid grid-cols-1 sm:grid-cols-2 gap-3'>
+                {[
+                  'Giải pháp PCCC toàn diện',
+                  'Thiết bị chất lượng cao',
+                  'Công nghệ hiện đại',
+                  'Thi công đạt chuẩn kiểm định',
+                  'Tối ưu chi phí & vận hành lâu dài',
+                ].map((item) => (
+                  <div
+                    key={item}
+                    className='flex items-center gap-3 bg-red-50 border border-red-100 rounded-lg px-4 py-3'
+                  >
+                    <span className='text-red-500 font-bold text-base flex-shrink-0'>✓</span>
+                    <span className='text-sm text-gray-800 font-medium'>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* FOOTER INFO + CTA */}
+          <div className='bg-white rounded-lg border border-gray-200 shadow-sm p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4'>
+            <div className='text-sm space-y-1 text-gray-700'>
+              <p className='font-bold text-base text-gray-900'>CÔNG TY CP PCCC KILA</p>
+              <p>🏢 261 Khuất Duy Tiến, Phường Thanh Xuân, Hà Nội</p>
+              <p>
+                ☎ Hotline: <span className='font-semibold text-red-600'>082.5555.662</span>
+              </p>
+            </div>
+            <Link to='/contact'>
+              <Button
+                type='primary'
+                size='large'
+                className='!bg-red-700 hover:!bg-red-800 !border-none uppercase font-semibold w-full sm:w-auto'
+              >
+                Liên hệ ngay
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
@@ -287,10 +191,7 @@ const Introduction = () => {
   return (
     <>
       {bannerRender()}
-      {statsSectionRender()}
       {introSectionRender()}
-      {coreValuesSectionRender()}
-      {factorySectionRender()}
     </>
   )
 }

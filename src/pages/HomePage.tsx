@@ -75,7 +75,7 @@ const SectionHeader = memo(function SectionHeader({
 }: SectionHeaderProps): React.JSX.Element {
   return (
     <div className='flex items-center justify-between bg-[#1565c0] border-b-2 border-[#1565c0] px-3 py-2 mb-3'>
-      <span className='font-semibold text-sm text-white'>{title}</span>
+      <span className='font-semibold text-white'>{title}</span>
       <div className='flex gap-1'>
         <button
           onClick={onPrevClick}
@@ -198,7 +198,7 @@ const NewsSection = memo(function NewsSection(): React.JSX.Element {
           <div className='flex items-center justify-center py-12'>
             <div className='text-center'>
               <p className='text-sm text-red-500 mb-2'>Không thể tải tin tức</p>
-              <p className='text-xs text-gray-500'>Vui lòng thử lại sau</p>
+              <p className='text-sm text-gray-500'>Vui lòng thử lại sau</p>
             </div>
           </div>
         </div>
@@ -254,7 +254,7 @@ const NewsSection = memo(function NewsSection(): React.JSX.Element {
                 </h3>
 
                 <div className='flex items-center gap-2 text-xs text-gray-500 mb-2 flex-shrink-0'>
-                  <UserOutlined className='text-[10px] flex-shrink-0' aria-hidden='true' />
+                  <UserOutlined className='text-[12px] flex-shrink-0' aria-hidden='true' />
                   <span className='truncate'>{item.author}</span>
                 </div>
 
@@ -307,7 +307,7 @@ const CategoryRow = memo(function CategoryRow({ cat, index }: { cat: CategoryNav
               <ProductCard key={p.id} name={p.title} img={p.image ?? FALLBACK_IMAGE.product} link={p.link} />
             ))
           ) : (
-            <p className='text-xs text-gray-400 col-span-4 py-4 text-center'>Chưa có sản phẩm</p>
+            <p className='text-sm text-gray-400 col-span-4 py-4 text-center'>Chưa có sản phẩm</p>
           )}
         </div>
       </div>
@@ -338,7 +338,7 @@ export default function HomePage(): React.JSX.Element {
               <div className='min-w-0'>
                 <p className='text-sm font-bold text-gray-800 leading-tight truncate'>{item.title}</p>
                 <p
-                  className={`text-xs leading-tight truncate ${item.highlight ? 'text-red-500 font-semibold' : 'text-gray-500'}`}
+                  className={`text-sm leading-tight truncate ${item.highlight ? 'text-red-500 font-semibold' : 'text-gray-500'}`}
                 >
                   {item.sub}
                 </p>

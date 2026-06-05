@@ -2,6 +2,7 @@ import { combineReducers } from 'redux'
 import { newsApi } from '@/services/newsApi'
 import { productsApi } from '@/services/productsApi'
 import { uploadApi } from '@/services/uploadApi'
+import { contactApi } from '@/services/contactApi'
 
 /**
  * Combines multiple reducers into a single reducer function.
@@ -15,6 +16,7 @@ const rootReducer = combineReducers({
   [newsApi.reducerPath]: newsApi.reducer,
   [productsApi.reducerPath]: productsApi.reducer,
   [uploadApi.reducerPath]: uploadApi.reducer,
+  [contactApi.reducerPath]: contactApi.reducer,
 })
 
 export default rootReducer

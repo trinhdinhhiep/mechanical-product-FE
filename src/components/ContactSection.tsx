@@ -1,180 +1,187 @@
+import { useCreateContactMutation } from '@/services/contactApi'
 import {
   FacebookFilled,
-  InstagramOutlined,
+  InstagramFilled,
   TwitterOutlined,
   MailOutlined,
-  PinterestFilled,
   LinkedinFilled,
   YoutubeFilled,
+  PinterestFilled,
 } from '@ant-design/icons'
-import { Form, message, Input, Button, Typography } from 'antd'
-import { ReactNode } from 'react'
+import { message } from 'antd'
+import { useState } from 'react'
 
-interface SocialLink {
-  icon: ReactNode
-  href: string
-  bg: string
-}
-
-interface QuoteFormValues {
+interface ContactFormValues {
   name: string
-  phone: string
   email?: string
-  quantity: number
-  product: string
-  location: string
+  phone: string
+  notes: string
 }
 
-const { Title, Paragraph } = Typography
-
-const socialLinks: SocialLink[] = [
-  {
-    icon: <FacebookFilled />,
-    href: '#',
-    bg: 'bg-[#3a589d]',
-  },
-  {
-    icon: <InstagramOutlined />,
-    href: '#',
-    bg: 'bg-[#3b6994]',
-  },
-  {
-    icon: <TwitterOutlined />,
-    href: '#',
-    bg: 'bg-[#2478ba]',
-  },
-  {
-    icon: <MailOutlined />,
-    href: '#',
-    bg: 'bg-black',
-  },
-  {
-    icon: <PinterestFilled />,
-    href: '#',
-    bg: 'bg-[#cb2320]',
-  },
-  {
-    icon: <LinkedinFilled />,
-    href: '#',
-    bg: 'bg-[#0072b7]',
-  },
-  {
-    icon: <YoutubeFilled />,
-    href: '#',
-    bg: 'bg-[#c33223]',
-  },
+const socialLinks = [
+  { icon: FacebookFilled, href: '#', label: 'Facebook', color: '#3b5998' },
+  { icon: InstagramFilled, href: '#', label: 'Instagram', color: '#E1306C' },
+  { icon: TwitterOutlined, href: '#', label: 'Twitter', color: '#1DA1F2' },
+  { icon: MailOutlined, href: '#', label: 'Email', color: '#000000' },
+  { icon: PinterestFilled, href: '#', label: 'Pinterest', color: '#E60023' },
+  { icon: LinkedinFilled, href: '#', label: 'LinkedIn', color: '#0077b5' },
+  { icon: YoutubeFilled, href: '#', label: 'YouTube', color: '#FF0000' },
 ]
 
 const ContactSection = () => {
-  const [form] = Form.useForm()
+  const [createContact, { isLoading }] = useCreateContactMutation()
+  const [formData, setFormData] = useState<ContactFormValues>({
+    name: '',
+    email: '',
+    phone: '',
+    notes: '',
+  })
+  const [errors, setErrors] = useState<Partial<ContactFormValues>>({})
 
-  const onFinish = (values: QuoteFormValues) => {
-    message.success('Yêu cầu báo giá đã được gửi thành công!')
-    // eslint-disable-next-line no-console
-    console.log(values)
-    form.resetFields()
+  const validateForm = () => {
+    const newErrors: Partial<ContactFormValues> = {}
+    if (!formData.name.trim()) newErrors.name = 'Vui lòng nhập họ tên'
+    if (!formData.phone.trim()) newErrors.phone = 'Vui lòng nhập số điện thoại'
+    if (!formData.notes.trim()) newErrors.notes = 'Vui lòng nhập ghi chú'
+    if (formData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) newErrors.email = 'Email không hợp lệ'
+    setErrors(newErrors)
+    return Object.keys(newErrors).length === 0
+  }
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target
+    setFormData((prev) => ({ ...prev, [name]: value }))
+    if (errors[name as keyof ContactFormValues]) {
+      setErrors((prev) => ({ ...prev, [name]: undefined }))
+    }
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!validateForm()) return
+    try {
+      await createContact(formData).unwrap()
+      message.success('Gửi thông tin thành công!')
+      setFormData({ name: '', email: '', phone: '', notes: '' })
+    } catch {
+      message.error('Có lỗi xảy ra, vui lòng thử lại!')
+    }
   }
 
   return (
-    <section
-      className='relative min-h-[450px] py-12 bg-cover bg-center'
-      style={{
-        backgroundImage: 'url(https://hevtech.vn/uploads/images/common/bg-info-contact.jpg)',
-      }}
-    >
-      {/* overlay */}
-      <div className='absolute inset-0 bg-black/60' />
-
-      <div className='relative z-10 max-w-[1200px] mx-auto px-4'>
-        <div className='bg-white/90 backdrop-blur rounded-2xl p-6 md:p-10 shadow-2xl'>
-          <div className='grid grid-cols-1 lg:grid-cols-2 gap-10'>
-            {/* LEFT */}
-            <div className='text-center lg:pr-8 flex flex-col justify-center h-full'>
-              <Title level={2} className='!text-red-700 !text-2xl !mb-3'>
-                Liên hệ với 83MEC
-              </Title>
-
-              <Paragraph className='text-gray-600 mb-8'>
-                Đội ngũ chuyên viên tư vấn của chúng tôi sẵn sàng hỗ trợ các yêu cầu từ Quý khách hàng
-              </Paragraph>
-
-              {/* social */}
-              <div className='flex flex-wrap justify-center gap-3'>
-                {socialLinks.map((item, index) => (
+    <div className='w-full bg-gradient-to-b from-gray-100 to-gray-50 py-16 px-4'>
+      <div className='max-w-7xl mx-auto bg-white rounded-2xl shadow-lg px-2 sm:px-4 py-8'>
+        <div className='grid grid-cols-1 md:grid-cols-2 gap-12 items-center'>
+          {/* LEFT */}
+          <div className='flex flex-col items-center text-center'>
+            <h3
+              className='text-3xl md:text-4xl font-bold text-red-600 mb-4'
+              style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
+            >
+              LIÊN HỆ VỚI KILA
+            </h3>
+            <p className='text-black-600 text-sm mb-6'>
+              Đội ngũ chuyên viên tư vấn của chúng tôi sẵn sàng hỗ trợ các yêu cầu từ Quý khách hàng
+            </p>
+            <div className='flex justify-center gap-3 flex-wrap'>
+              {socialLinks.map((social) => {
+                const Icon = social.icon
+                return (
                   <a
-                    key={index}
-                    href={item.href}
+                    key={social.label}
+                    href={social.href}
                     target='_blank'
                     rel='noopener noreferrer'
-                    className={`
-                      ${item.bg}
-                      w-11 h-11
-                      flex items-center justify-center
-                      rounded-full
-                      text-white
-                      shadow-md
-                      transition
-                      hover:scale-110
-                    `}
+                    className='inline-flex items-center justify-center w-11 h-11 rounded-full transition-transform hover:scale-110 flex-shrink-0'
+                    style={{ backgroundColor: social.color }}
+                    aria-label={social.label}
                   >
-                    {item.icon}
+                    <Icon style={{ fontSize: 18, color: 'white' }} />
                   </a>
-                ))}
+                )
+              })}
+            </div>
+          </div>
+
+          {/* RIGHT - FORM */}
+          <div>
+            <form onSubmit={handleSubmit} className='space-y-5'>
+              <div>
+                <label htmlFor='name' className='block text-sm font-medium text-gray-800 mb-2'>
+                  Họ tên của bạn<span className='text-red-500'>*</span>
+                </label>
+                <input
+                  id='name'
+                  name='name'
+                  type='text'
+                  value={formData.name}
+                  onChange={handleChange}
+                  placeholder='Nhập họ tên của bạn'
+                  className='w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 transition'
+                />
+                {errors.name && <p className='text-red-500 text-xs mt-1'>{errors.name}</p>}
               </div>
-            </div>
 
-            {/* RIGHT - FORM */}
-            <div>
-              <Form
-                form={form}
-                layout='vertical'
-                onFinish={onFinish}
-                initialValues={{
-                  product: 'Van góc chữa cháy D50 - D65',
-                }}
-                className='space-y-4'
+              <div>
+                <label htmlFor='email' className='block text-sm font-medium text-gray-800 mb-2'>
+                  Email
+                </label>
+                <input
+                  id='email'
+                  name='email'
+                  type='email'
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder='Nhập email của bạn'
+                  className='w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 transition'
+                />
+              </div>
+
+              <div>
+                <label htmlFor='phone' className='block text-sm font-medium text-gray-800 mb-2'>
+                  Số điện thoại<span className='text-red-500'>*</span>
+                </label>
+                <input
+                  id='phone'
+                  name='phone'
+                  type='tel'
+                  value={formData.phone}
+                  onChange={handleChange}
+                  placeholder='Nhập số điện thoại của bạn'
+                  className='w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 transition'
+                />
+                {errors.phone && <p className='text-red-500 text-xs mt-1'>{errors.phone}</p>}
+              </div>
+
+              <div>
+                <label htmlFor='notes' className='block text-sm font-medium text-gray-800 mb-2'>
+                  Ghi chú thêm<span className='text-red-500'>*</span>
+                </label>
+                <textarea
+                  id='notes'
+                  name='notes'
+                  value={formData.notes}
+                  onChange={handleChange}
+                  placeholder='Bạn cần tư vấn sản phẩm gì'
+                  rows={4}
+                  className='w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 transition resize-none'
+                />
+                {errors.notes && <p className='text-red-500 text-xs mt-1'>{errors.notes}</p>}
+              </div>
+
+              <button
+                type='submit'
+                disabled={isLoading}
+                className='w-full bg-black text-white font-bold py-3 px-6 rounded-md hover:bg-gray-900 transition mt-8'
               >
-                <div className='text-blue-900 font-bold text-lg'>Yêu cầu báo giá</div>
-
-                <Form.Item name='name' rules={[{ required: true, message: 'Nhập họ tên' }]}>
-                  <Input size='large' placeholder='Họ tên' />
-                </Form.Item>
-
-                <Form.Item name='phone' rules={[{ required: true, message: 'Nhập SĐT' }]}>
-                  <Input size='large' placeholder='SĐT' />
-                </Form.Item>
-
-                <Form.Item name='email'>
-                  <Input size='large' placeholder='Email' />
-                </Form.Item>
-
-                <Form.Item name='quantity' rules={[{ required: true, message: 'Nhập số lượng' }]}>
-                  <Input size='large' type='number' placeholder='Số lượng' />
-                </Form.Item>
-
-                <Form.Item name='product'>
-                  <Input size='large' readOnly />
-                </Form.Item>
-
-                <Form.Item name='location' rules={[{ required: true, message: 'Nhập khu vực' }]}>
-                  <Input size='large' placeholder='Khu vực' />
-                </Form.Item>
-
-                <Button
-                  type='primary'
-                  htmlType='submit'
-                  size='large'
-                  block
-                  className='!bg-red-600 !border-red-600 h-12 font-bold uppercase'
-                >
-                  Gửi yêu cầu
-                </Button>
-              </Form>
-            </div>
+                {isLoading ? 'Đang gửi...' : 'GỬI THÔNG TIN LIÊN HỆ'}
+              </button>
+            </form>
           </div>
         </div>
       </div>
-    </section>
+    </div>
   )
 }
+
 export default ContactSection

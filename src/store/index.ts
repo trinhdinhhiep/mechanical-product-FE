@@ -3,6 +3,7 @@ import rootReducer from 'store/rootReducer'
 import { newsApi } from '@/services/newsApi'
 import { productsApi } from '@/services/productsApi'
 import { uploadApi } from '@/services/uploadApi'
+import { contactApi } from '@/services/contactApi'
 
 /**
  * Configures the Redux store by combining the root reducer with the API reducer,
@@ -14,7 +15,11 @@ import { uploadApi } from '@/services/uploadApi'
 const store = configureStore({
   reducer: rootReducer,
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(newsApi.middleware).concat(productsApi.middleware).concat(uploadApi.middleware),
+    getDefaultMiddleware()
+      .concat(newsApi.middleware)
+      .concat(productsApi.middleware)
+      .concat(uploadApi.middleware)
+      .concat(contactApi.middleware),
 })
 
 export type RootState = ReturnType<typeof rootReducer>

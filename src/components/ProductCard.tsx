@@ -24,10 +24,10 @@ const ProductCard = memo(function ProductCard({ name, img, link }: ProductCardPr
             className='w-full h-32 object-contain transition-transform duration-300 group-hover:scale-105'
           />
         </div>
-        <p className='text-xs text-center text-gray-700 leading-snug mb-1 min-h-[2rem] line-clamp-2'>{name}</p>
+        <p className='text-sm text-center text-gray-700 leading-snug mb-1 min-h-[2rem] line-clamp-2'>{name}</p>
         <div className='w-full flex justify-center'>
           <button
-            className='text-red-500 text-xs font-semibold hover:text-red-700 transition-colors'
+            className='text-red-500 text-sm font-semibold hover:text-red-700 transition-colors'
             aria-label={`Liên hệ về ${name}`}
             onClick={(e) => {
               e.stopPropagation()

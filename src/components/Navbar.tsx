@@ -79,7 +79,7 @@ const Navbar = () => {
                           <Link
                             to={item.href}
                             className={`flex items-center gap-1 px-3 py-2 text-sm font-semibold tracking-wide transition-colors
-                              ${isActive ? 'text-red-600' : 'text-gray-700 hover:text-red-600'}`}
+                              ${isActive ? 'text-red-600' : 'text-slate-700 hover:text-red-600'}`}
                           >
                             {item.label}
                             <DownOutlined className='text-[10px] opacity-60' />
@@ -98,7 +98,7 @@ const Navbar = () => {
                                       ${
                                         location.pathname.startsWith(ROUTES.products.category(col.slug))
                                           ? 'text-red-600'
-                                          : 'text-gray-800 hover:text-red-600'
+                                          : 'text-slate-800 hover:text-red-600'
                                       }`}
                                   >
                                     {col.title}
@@ -112,13 +112,13 @@ const Navbar = () => {
                         <Link
                           to={item.href}
                           className={`px-3 py-2 text-sm font-semibold tracking-wide transition-colors
-                            ${isActive ? 'text-red-600' : 'text-gray-700 hover:text-red-600'}`}
+                            ${isActive ? 'text-red-600' : 'text-slate-700 hover:text-red-600'}`}
                         >
                           {item.label}
                         </Link>
                       )}
                       {index !== dynamicMenuItems.length - 1 && (
-                        <span className='text-gray-300 text-xs select-none'>|</span>
+                        <span className='text-slate-300 text-sm select-none'>|</span>
                       )}
                     </div>
                   )
@@ -140,7 +140,7 @@ const Navbar = () => {
               PCCC KILA
             </Link>
             <button
-              className='text-gray-700 hover:text-red-600 transition-colors'
+              className='text-slate-700 hover:text-red-600 transition-colors'
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label='Toggle menu'
             >
@@ -161,7 +161,7 @@ const Navbar = () => {
         {/* Header drawer */}
         <div className='flex items-center justify-between px-4 h-12 border-b-2 border-red-600'>
           <span className='text-red-600 font-bold tracking-wide'>PCCC KILA</span>
-          <button className='text-gray-500 hover:text-red-600 transition-colors' onClick={() => setMobileOpen(false)}>
+          <button className='text-slate-500 hover:text-red-600 transition-colors' onClick={() => setMobileOpen(false)}>
             <CloseOutlined style={{ fontSize: 18 }} />
           </button>
         </div>
@@ -185,13 +185,13 @@ const Navbar = () => {
                         to={item.href}
                         onClick={() => setMobileOpen(false)}
                         className={`flex-1 px-4 py-3 text-sm font-semibold transition-colors
-                          ${isActive ? 'text-red-600' : 'text-gray-700 hover:text-red-600'}`}
+                          ${isActive ? 'text-red-600' : 'text-slate-700 hover:text-red-600'}`}
                       >
                         {item.label}
                       </Link>
                       <button
                         onClick={() => toggleMobileMenu(item.id)}
-                        className='px-4 py-3 text-gray-400 hover:text-red-600 transition-colors'
+                        className='px-4 py-3 text-slate-400 hover:text-red-600 transition-colors'
                       >
                         <DownOutlined
                           className={`text-xs transition-transform duration-200 ${openMobileMenu === item.id ? 'rotate-180' : ''}`}
@@ -200,7 +200,7 @@ const Navbar = () => {
                     </div>
 
                     {openMobileMenu === item.id && (
-                      <div className='bg-gray-50 px-4 pb-2 border-y border-gray-100'>
+                      <div className='px-4 pb-2 border-y border-gray-100'>
                         <div className='max-h-[300px] overflow-y-auto'>
                           {item.children?.map((col: MenuNode, i: number) => (
                             <div key={i} className='mt-3'>
@@ -211,7 +211,7 @@ const Navbar = () => {
                                   ${
                                     location.pathname.startsWith(ROUTES.products.category(col.slug))
                                       ? 'text-red-600'
-                                      : 'text-gray-500 hover:text-red-600'
+                                      : 'text-slate-500 hover:text-red-600'
                                   }`}
                               >
                                 {col.title}
@@ -226,7 +226,7 @@ const Navbar = () => {
                   <Link
                     to={item.href}
                     className={`block px-4 py-3 text-sm font-semibold transition-colors border-b border-gray-100
-                      ${isActive ? 'text-red-600' : 'text-gray-700 hover:text-red-600'}`}
+                      ${isActive ? 'text-red-600' : 'text-slate-700 hover:text-red-600'}`}
                     onClick={() => setMobileOpen(false)}
                   >
                     {item.label}

@@ -39,7 +39,7 @@ const ProductListItem = memo(function ProductListItem({ name, img, link }: Produ
       <div className='flex-1 min-w-0'>
         <p className='text-sm text-gray-700 group-hover:text-[#1565c0] leading-snug line-clamp-2 mb-1'>{name}</p>
         <button
-          className='text-red-500 text-xs font-semibold hover:text-red-700 transition-colors'
+          className='text-red-500 text-sm font-semibold hover:text-red-700 transition-colors'
           aria-label={`Liên hệ về ${name}`}
         >
           Liên hệ
@@ -88,7 +88,7 @@ const ProductListSection = memo(function AllProductsSection({
         <div className='flex items-center gap-3'>
           {/* Sort */}
           <div className='flex items-center gap-2'>
-            <span className='text-white text-xs'>Sắp xếp theo:</span>
+            <span className='text-white text-sm'>Sắp xếp theo:</span>
             <Select
               size='small'
               value={sort}
@@ -96,7 +96,7 @@ const ProductListSection = memo(function AllProductsSection({
                 setSort(v)
                 setPage(1)
               }}
-              className='w-28 text-xs'
+              className='w-28 text-sm'
               options={[
                 { value: 'default', label: 'Mặc định' },
                 { value: 'name_asc', label: 'Tên A → Z' },
